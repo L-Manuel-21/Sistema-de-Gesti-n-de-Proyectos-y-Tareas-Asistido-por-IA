@@ -1,0 +1,251 @@
+/* Container Principal */
+.lista-usuarios-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Títulos de Sección */
+.lista-usuarios-container h3 {
+  color: #333;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 30px 0 20px 0;
+  padding-left: 15px;
+  border-left: 5px solid #667eea;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+  padding: 15px 15px 15px 20px;
+  border-radius: 8px;
+}
+
+.lista-usuarios-container h3:first-child {
+  margin-top: 0;
+}
+
+/* Tabla */
+.lista-usuarios-container table {
+  width: 100%;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.1);
+  margin-bottom: 40px;
+  border-collapse: collapse;
+}
+
+/* Cabecera de la Tabla */
+.lista-usuarios-container thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.lista-usuarios-container thead tr th {
+  padding: 18px 15px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+/* Cuerpo de la Tabla */
+.lista-usuarios-container tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.lista-usuarios-container tbody tr:last-child {
+  border-bottom: none;
+}
+
+.lista-usuarios-container tbody tr:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.lista-usuarios-container tbody tr td {
+  padding: 16px 15px;
+  color: #333;
+  font-size: 14px;
+  border: none;
+}
+
+/* Columna de Acciones */
+.lista-usuarios-container tbody tr td:last-child {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Botones de Acción */
+.lista-usuarios-container button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Botón Editar */
+.lista-usuarios-container button:first-child {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.lista-usuarios-container button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Botón Eliminar */
+.lista-usuarios-container button:last-child {
+  background: #dc2626;
+  color: white;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+}
+
+.lista-usuarios-container button:last-child:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+}
+
+.lista-usuarios-container button:active {
+  transform: translateY(0);
+}
+
+/* Estado Vacío */
+.lista-usuarios-container tbody tr td[colspan] {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Responsive para tablets */
+@media (max-width: 1024px) {
+  .lista-usuarios-container {
+    padding: 0 20px;
+  }
+
+  .lista-usuarios-container table {
+    font-size: 13px;
+  }
+
+  .lista-usuarios-container thead tr th,
+  .lista-usuarios-container tbody tr td {
+    padding: 12px 10px;
+  }
+
+  .lista-usuarios-container h3 {
+    font-size: 20px;
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .lista-usuarios-container {
+    padding: 0 10px;
+  }
+
+  /* Convertir tabla en cards */
+  .lista-usuarios-container table,
+  .lista-usuarios-container thead,
+  .lista-usuarios-container tbody,
+  .lista-usuarios-container tr,
+  .lista-usuarios-container td,
+  .lista-usuarios-container th {
+    display: block;
+  }
+
+  .lista-usuarios-container thead {
+    display: none;
+  }
+
+  .lista-usuarios-container tbody tr {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+    border: 2px solid #f0f0f0;
+  }
+
+  .lista-usuarios-container tbody tr:hover {
+    transform: scale(1.02);
+  }
+
+  .lista-usuarios-container tbody tr td {
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .lista-usuarios-container tbody tr td:last-child {
+    border-bottom: none;
+    padding-top: 15px;
+    justify-content: center;
+  }
+
+  .lista-usuarios-container tbody tr td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #667eea;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .lista-usuarios-container button {
+    flex: 1;
+    max-width: 120px;
+  }
+
+  .lista-usuarios-container h3 {
+    font-size: 18px;
+    margin: 20px 0 15px 0;
+  }
+}
+
+/* Animación de carga para las filas */
+.lista-usuarios-container tbody tr {
+  animation: slideIn 0.3s ease-out backwards;
+}
+
+.lista-usuarios-container tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.lista-usuarios-container tbody tr:nth-child(2) { animation-delay: 0.15s; }
+.lista-usuarios-container tbody tr:nth-child(3) { animation-delay: 0.2s; }
+.lista-usuarios-container tbody tr:nth-child(4) { animation-delay: 0.25s; }
+.lista-usuarios-container tbody tr:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

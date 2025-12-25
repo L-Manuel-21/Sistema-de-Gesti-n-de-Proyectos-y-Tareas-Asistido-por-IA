@@ -1,0 +1,428 @@
+/* Container Principal */
+.reportes-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Título Principal */
+.titulo-principal {
+  color: #333;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  padding-left: 20px;
+  border-left: 5px solid #667eea;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+  padding: 15px 15px 15px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Mensajes de Estado */
+.loading,
+.error,
+.no-reportes {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.1);
+  font-style: italic;
+}
+
+.loading {
+  color: #667eea;
+}
+
+.error {
+  color: #dc2626;
+  border: 2px solid #fee;
+  background: #fef5f5;
+}
+
+.no-reportes {
+  color: #999;
+  border: 2px dashed #e0e4ff;
+}
+
+/* ========== CARDS DE REPORTE ========== */
+.reporte-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 25px rgba(102, 126, 234, 0.15);
+  border: 2px solid #e0e4ff;
+  transition: all 0.3s ease;
+  animation: slideUp 0.4s ease-out;
+}
+
+.reporte-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 35px rgba(102, 126, 234, 0.2);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reporte más reciente con destaque especial */
+.reporte-card:first-of-type {
+  border: 3px solid #667eea;
+  background: linear-gradient(135deg, #fafbff 0%, #ffffff 100%);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+  position: relative;
+}
+
+.reporte-card:first-of-type::before {
+  content: '⭐ MÁS RECIENTE';
+  position: absolute;
+  top: -12px;
+  right: 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Reportes anteriores con menos énfasis */
+.reporte-anterior {
+  opacity: 0.85;
+  border-color: #e9ecef;
+  background: #fafbfc;
+}
+
+.reporte-anterior:hover {
+  opacity: 1;
+  border-color: #e0e4ff;
+}
+
+/* Header del Reporte */
+.reporte-header {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e0e4ff;
+}
+
+.reporte-header h4 {
+  color: #333;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trabajador {
+  color: #667eea;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 8px 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Lista de Proyectos */
+.proyectos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.proyecto-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e4ff;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proyecto-item:last-child {
+  border-bottom: none;
+}
+
+.proyecto-item::before {
+  content: '📁';
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.proyecto-item strong {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.proyecto-item .tiempo {
+  color: #10b981;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Total de Horas */
+.total-horas {
+  margin-top: 20px;
+  padding: 18px;
+  background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%);
+  border: 2px solid #fbbf24;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 18px;
+  color: #d97706;
+}
+
+.total-horas strong {
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+/* ========== BOTÓN VER ANTERIORES ========== */
+.btn-ver-anteriores {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 20px 0;
+}
+
+.btn-ver-anteriores:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-ver-anteriores:active {
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .reportes-container {
+    padding: 0 15px;
+  }
+
+  .titulo-principal {
+    font-size: 24px;
+    padding: 12px 12px 12px 15px;
+  }
+
+  .reporte-card {
+    padding: 25px;
+  }
+
+  .reporte-card:first-of-type::before {
+    top: -10px;
+    right: 15px;
+    font-size: 10px;
+    padding: 5px 12px;
+  }
+
+  .reporte-header h4 {
+    font-size: 16px;
+  }
+
+  .trabajador {
+    font-size: 15px;
+  }
+
+  .proyectos-lista {
+    padding: 15px;
+  }
+
+  .proyecto-item {
+    font-size: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .total-horas {
+    font-size: 16px;
+    padding: 15px;
+  }
+
+  .btn-ver-anteriores {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .reportes-container {
+    padding: 0 10px;
+  }
+
+  .titulo-principal {
+    font-size: 20px;
+    padding: 10px 10px 10px 12px;
+    margin-bottom: 20px;
+  }
+
+  .reporte-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .reporte-card:first-of-type::before {
+    font-size: 9px;
+    padding: 4px 10px;
+    top: -8px;
+    right: 10px;
+  }
+
+  .reporte-header h4 {
+    font-size: 14px;
+  }
+
+  .trabajador {
+    font-size: 14px;
+  }
+
+  .proyectos-lista {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .proyecto-item {
+    padding: 10px 0;
+    font-size: 13px;
+  }
+
+  .proyecto-item::before {
+    font-size: 16px;
+  }
+
+  .proyecto-item .tiempo {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+
+  .total-horas {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  .loading,
+  .error,
+  .no-reportes {
+    padding: 40px 15px;
+    font-size: 16px;
+  }
+}
+
+/* ========== ANIMACIONES ADICIONALES ========== */
+
+/* Animación para reportes anteriores al expandir */
+.reporte-anterior {
+  animation: expandIn 0.4s ease-out;
+}
+
+@keyframes expandIn {
+  from {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    opacity: 0.85;
+    max-height: 1000px;
+    margin-bottom: 25px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+}
+
+/* Efecto hover en items de proyecto */
+.proyecto-item {
+  transition: all 0.3s ease;
+}
+
+.proyecto-item:hover {
+  background: rgba(102, 126, 234, 0.05);
+  padding-left: 8px;
+  border-radius: 8px;
+  margin: 0 -8px;
+  padding-right: 8px;
+}
+
+/* Efecto de badge animado */
+@keyframes badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.reporte-card:first-of-type::before {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+/* Loading spinner (opcional) */
+.loading::after {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(102, 126, 234, 0.3);
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

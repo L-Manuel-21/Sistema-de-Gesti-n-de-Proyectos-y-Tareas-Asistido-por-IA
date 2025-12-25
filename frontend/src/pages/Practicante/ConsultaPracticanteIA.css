@@ -1,0 +1,165 @@
+/* Contenedor principal */
+.consulta-container {
+  max-width: 800px;
+  margin: 20px auto;
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.consulta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.consulta-header h2 {
+  margin: 0;
+}
+
+.consulta-header button {
+  padding: 6px 12px;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.consulta-header button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.consulta-header button:hover:not(:disabled) {
+  background-color: #e03e3f;
+}
+
+/* Chat box */
+.chat-box {
+  background: #f4f6f8;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Mensajes */
+.msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 75%;
+  word-wrap: break-word;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Mensaje del usuario */
+.msg-user {
+  background-color: #007bff;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+/* Mensaje de IA */
+.msg-ia {
+  background-color: #f0f8ff;
+  color: #003366;
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+/* Mensaje vacío */
+.chat-empty {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+/* Input */
+.input-box {
+  display: flex;
+  gap: 6px;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.input-box button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.input-box button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.input-box button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+/* ───── TAREAS DENTRO DE MENSAJES ───── */
+.tareas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.task-card {
+  background: #e6f0ff;
+  border: 1px solid #cce0ff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #003366;
+}
+
+.task-card h4 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+}
+
+.task-card p {
+  margin: 2px 0;
+}
+
+.task-card .recomendacion {
+  margin-top: 4px;
+  font-style: italic;
+  color: #007bff;
+}
+
+/* Scroll suave */
+.chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+  background: transparent;
+}

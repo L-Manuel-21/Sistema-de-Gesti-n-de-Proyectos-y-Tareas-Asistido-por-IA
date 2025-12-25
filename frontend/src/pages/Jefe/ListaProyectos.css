@@ -1,0 +1,333 @@
+/* Container Principal */
+.lista-proyectos-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Título Principal */
+.lista-proyectos-container h2 {
+  color: #333;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 30px 0;
+  padding-left: 20px;
+  border-left: 6px solid #667eea;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+  padding: 20px 20px 20px 25px;
+  border-radius: 10px;
+}
+
+/* Mensaje de Carga y Vacío */
+.lista-proyectos-container > p {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  color: #999;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.1);
+  font-style: italic;
+}
+
+/* Tabla */
+.lista-proyectos-container table {
+  width: 100%;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.1);
+  border-collapse: collapse;
+}
+
+/* Cabecera de la Tabla */
+.lista-proyectos-container thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.lista-proyectos-container thead tr th {
+  padding: 18px 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  white-space: nowrap;
+}
+
+/* Cuerpo de la Tabla */
+.lista-proyectos-container tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.lista-proyectos-container tbody tr:last-child {
+  border-bottom: none;
+}
+
+.lista-proyectos-container tbody tr:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+  transform: scale(1.005);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.lista-proyectos-container tbody tr td {
+  padding: 16px 12px;
+  color: #333;
+  font-size: 14px;
+  border: none;
+  vertical-align: middle;
+}
+
+/* Columna Estado con badges */
+.lista-proyectos-container tbody tr td:nth-child(4) {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Columna de Porcentaje */
+.lista-proyectos-container tbody tr td:nth-child(5) {
+  font-weight: 700;
+  color: #667eea;
+  font-size: 15px;
+}
+
+/* Enlaces de Figma */
+.lista-proyectos-container a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(102, 126, 234, 0.1);
+  transition: all 0.3s ease;
+  display: inline-block;
+  font-size: 13px;
+}
+
+.lista-proyectos-container a:hover {
+  background: rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+}
+
+/* Columna de Acciones */
+.lista-proyectos-container tbody tr td:last-child {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Botones de Acción */
+.lista-proyectos-container button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Botón Editar */
+.lista-proyectos-container button:first-child {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.lista-proyectos-container button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Botón Eliminar */
+.lista-proyectos-container button:last-child {
+  background: #dc2626;
+  color: white;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+}
+
+.lista-proyectos-container button:last-child:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+}
+
+.lista-proyectos-container button:active {
+  transform: translateY(0);
+}
+
+/* Animación de carga para las filas */
+.lista-proyectos-container tbody tr {
+  animation: slideIn 0.3s ease-out backwards;
+}
+
+.lista-proyectos-container tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.lista-proyectos-container tbody tr:nth-child(2) { animation-delay: 0.15s; }
+.lista-proyectos-container tbody tr:nth-child(3) { animation-delay: 0.2s; }
+.lista-proyectos-container tbody tr:nth-child(4) { animation-delay: 0.25s; }
+.lista-proyectos-container tbody tr:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive para tablets */
+@media (max-width: 1200px) {
+  .lista-proyectos-container {
+    padding: 0 20px;
+  }
+
+  .lista-proyectos-container table {
+    font-size: 12px;
+  }
+
+  .lista-proyectos-container thead tr th,
+  .lista-proyectos-container tbody tr td {
+    padding: 12px 8px;
+  }
+
+  .lista-proyectos-container h2 {
+    font-size: 26px;
+  }
+}
+
+/* Responsive para móviles - Cards */
+@media (max-width: 900px) {
+  .lista-proyectos-container {
+    padding: 0 10px;
+  }
+
+  /* Convertir tabla en cards */
+  .lista-proyectos-container table,
+  .lista-proyectos-container thead,
+  .lista-proyectos-container tbody,
+  .lista-proyectos-container tr,
+  .lista-proyectos-container td,
+  .lista-proyectos-container th {
+    display: block;
+  }
+
+  .lista-proyectos-container thead {
+    display: none;
+  }
+
+  .lista-proyectos-container tbody tr {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+    border: 2px solid #f0f0f0;
+  }
+
+  .lista-proyectos-container tbody tr:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+  }
+
+  .lista-proyectos-container tbody tr td {
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+  }
+
+  .lista-proyectos-container tbody tr td:last-child {
+    border-bottom: none;
+    padding-top: 20px;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .lista-proyectos-container tbody tr td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #667eea;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    display: block;
+    width: 100%;
+  }
+
+  .lista-proyectos-container tbody tr td:nth-child(4)::before {
+    content: "Estado:";
+  }
+
+  .lista-proyectos-container tbody tr td:nth-child(5)::before {
+    content: "Porcentaje:";
+  }
+
+  .lista-proyectos-container button {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .lista-proyectos-container h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    padding: 15px 15px 15px 20px;
+  }
+
+  .lista-proyectos-container a {
+    width: 100%;
+    text-align: center;
+    margin-top: 5px;
+  }
+}
+
+/* Scroll horizontal para pantallas medianas */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .lista-proyectos-container table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .lista-proyectos-container table::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .lista-proyectos-container table::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+  }
+
+  .lista-proyectos-container table::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+  }
+
+  .lista-proyectos-container table::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+  }
+}

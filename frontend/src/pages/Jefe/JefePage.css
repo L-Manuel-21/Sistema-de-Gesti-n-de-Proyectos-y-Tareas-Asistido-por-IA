@@ -1,0 +1,199 @@
+/* Container Principal */
+.jefe-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+}
+
+/* Sidebar */
+.jefe-sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  padding: 30px 20px;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+/* Scrollbar del sidebar */
+.jefe-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jefe-sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.jefe-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.jefe-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Título de Bienvenida */
+.jefe-sidebar h3 {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+/* Títulos de Sección */
+.jefe-sidebar h4 {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 15px 0 10px 0;
+}
+
+/* Separadores */
+.jefe-sidebar hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 20px 0;
+}
+
+/* Links */
+.jefe-sidebar a {
+  text-decoration: none;
+  display: block;
+}
+
+/* Botones del Sidebar */
+.jefe-sidebar button {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  backdrop-filter: blur(10px);
+  margin-bottom: 8px;
+}
+
+.jefe-sidebar button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.jefe-sidebar button:active {
+  transform: translateX(5px) scale(0.98);
+}
+
+/* Botón Cerrar Sesión */
+.jefe-sidebar button[style*="background"] {
+  margin-top: auto !important;
+  background: #dc2626 !important;
+  border: 2px solid #b91c1c !important;
+  font-weight: 700;
+  text-align: center !important;
+}
+
+.jefe-sidebar button[style*="background"]:hover {
+  background: #b91c1c !important;
+  border-color: #991b1b !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4) !important;
+}
+
+/* Contenido Principal */
+.jefe-content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 40px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive para tablets */
+@media (max-width: 1024px) {
+  .jefe-sidebar {
+    width: 250px;
+  }
+
+  .jefe-content {
+    margin-left: 250px;
+    padding: 30px;
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .jefe-container {
+    flex-direction: column;
+  }
+
+  .jefe-sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+    padding: 20px;
+  }
+
+  .jefe-sidebar h3 {
+    font-size: 18px;
+  }
+
+  .jefe-sidebar button {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  .jefe-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+}
+
+/* Estados adicionales para los botones activos */
+.jefe-sidebar a.active button {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Efecto de carga para el contenido */
+.jefe-content > * {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
